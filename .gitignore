@@ -1,0 +1,7 @@
+node_modules/
+.playwright-mcp/
+devserver.log
+fridgevision-home.png
+npm-debug.log*
+.env
+.env.*

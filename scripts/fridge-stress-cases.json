@@ -1,0 +1,127 @@
+{
+  "description": "Real-world refrigerator photos used to stress-test FridgeVision detection coverage. URLs point to source pages or image assets; no test image is copied into this repo.",
+  "cases": [
+    {
+      "id": "refed-door-and-shelves",
+      "sourcePage": "https://refed.org/food-waste/date-labeling/",
+      "imageUrl": "https://refed.org/uploads/_1920xAUTO_crop_center-center_none/fridge.jpg",
+      "angle": "Fridge door",
+      "focus": "door",
+      "expectedLabels": ["condiment bottle", "jar", "yogurt cup", "leftovers container", "bottle"],
+      "minDetections": 5,
+      "minExpectedHits": 2,
+      "minEdgeDetections": 2
+    },
+    {
+      "id": "mashed-stocked-produce-door",
+      "sourcePage": "https://www.mashed.com/1663593/biggest-mistake-stocking-fridge-expert/",
+      "imageUrl": "https://www.mashed.com/img/gallery/the-biggest-mistake-people-make-when-stocking-a-fridge-and-how-to-avoid-it/intro-1726259562.jpg",
+      "angle": "Full fridge",
+      "focus": "full",
+      "expectedLabels": ["water bottle", "lettuce", "tomato", "pepper", "orange juice bottle", "apple"],
+      "minDetections": 6,
+      "minExpectedHits": 3,
+      "minEdgeDetections": 1
+    },
+    {
+      "id": "takeout-produce-and-door-juice",
+      "sourcePage": "https://www.thetakeout.com/1875554/signs-refrigerator-freezer-too-cold/",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/11-signs-your-fridge-or-freezer-is-way-too-cold/intro-1748892035.jpg",
+      "angle": "Full fridge",
+      "focus": "full",
+      "expectedLabels": ["grapes", "banana", "bell pepper", "jar", "orange juice bottle"],
+      "minDetections": 5,
+      "minExpectedHits": 2,
+      "minEdgeDetections": 1
+    },
+    {
+      "id": "takeout-freezing-produce",
+      "sourcePage": "https://www.thetakeout.com/1875554/signs-refrigerator-freezer-too-cold/",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/11-signs-your-fridge-or-freezer-is-way-too-cold/your-produce-eggs-and-drinks-are-freezing-1748892035.jpg",
+      "angle": "Full fridge",
+      "focus": "full",
+      "expectedLabels": ["lettuce", "egg carton", "milk jug", "produce", "drink"],
+      "minDetections": 4,
+      "minExpectedHits": 2
+    },
+    {
+      "id": "common-sense-cluttered-fridge",
+      "sourcePage": "https://commonsensecountrygirl.com/2012/06/21/my-dirty-refrigerator/",
+      "imageUrl": "https://commonsensecountrygirl.com/wp-content/uploads/2012/06/my-dirty-fridge.jpg?w=640",
+      "angle": "Full fridge",
+      "focus": "cluttered",
+      "expectedLabels": ["milk jug", "egg carton", "mustard bottle", "condiment bottle", "leftovers container"],
+      "minDetections": 6,
+      "minExpectedHits": 3,
+      "minEdgeDetections": 2
+    },
+    {
+      "id": "common-sense-top-shelves-closeup",
+      "sourcePage": "https://commonsensecountrygirl.com/2012/06/21/my-dirty-refrigerator/",
+      "imageUrl": "https://commonsensecountrygirl.com/wp-content/uploads/2012/06/top-shelves.jpg?w=640",
+      "angle": "Left shelves",
+      "focus": "shelves",
+      "expectedLabels": ["cheese package", "jar", "food package", "condiment bottle"],
+      "minDetections": 4,
+      "minExpectedHits": 2
+    },
+    {
+      "id": "kcrw-door-condiments",
+      "sourcePage": "https://www.kcrw.com/shows/good-food/stories/leftovers-zero-waste-cooking-perfectly-good-food-margaret-irene-li",
+      "angle": "Fridge door",
+      "focus": "door",
+      "expectedLabels": ["ranch dressing bottle", "hot sauce bottle", "condiment bottle", "jar"],
+      "minDetections": 4,
+      "minExpectedHits": 2,
+      "minEdgeDetections": 2
+    },
+    {
+      "id": "gma-organized-door",
+      "sourcePage": "https://www.goodmorningamerica.com/amp/wellness/story/nutritionist-organizes-refrigerator-healthy-eating-53798988",
+      "angle": "Fridge door",
+      "focus": "door",
+      "expectedLabels": ["condiment bottle", "hot sauce bottle", "jar", "juice bottle"],
+      "minDetections": 4,
+      "minExpectedHits": 2,
+      "minEdgeDetections": 2
+    },
+    {
+      "id": "pinterest-restocked-full-fridge",
+      "sourcePage": "https://www.pinterest.com/pin/fridge-org-kitchen-org-s-instagram-photo-kellies-restocked-fridge-kellie_atkinson--619456123752266387/",
+      "angle": "Full fridge",
+      "focus": "full",
+      "expectedLabels": ["milk jug", "orange", "strawberries", "grapes", "lettuce", "juice pouch"],
+      "minDetections": 7,
+      "minExpectedHits": 3,
+      "minEdgeDetections": 1
+    },
+    {
+      "id": "pinterest-organized-produce-fridge",
+      "sourcePage": "https://www.pinterest.com/pin/17-refrigerators-thatll-make-you-cancel-all-of-your-plans-so-you-can-clean--156640893276118580/",
+      "angle": "Full fridge",
+      "focus": "full",
+      "expectedLabels": ["egg carton", "water bottle", "apple", "orange", "lemon", "drink bottle"],
+      "minDetections": 6,
+      "minExpectedHits": 3
+    },
+    {
+      "id": "pinterest-door-only-condiments",
+      "sourcePage": "https://www.pinterest.com/pin/organized-fridge-door--767160117757867919/",
+      "angle": "Fridge door",
+      "focus": "door",
+      "expectedLabels": ["butter", "ranch dressing bottle", "mayonnaise jar", "deli meat package", "snack pouch"],
+      "minDetections": 5,
+      "minExpectedHits": 2,
+      "minEdgeDetections": 2
+    },
+    {
+      "id": "mark-menjivar-packed-fridge",
+      "sourcePage": "https://www.pinterest.com/pin/774971048415216437/",
+      "angle": "Full fridge",
+      "focus": "cluttered",
+      "expectedLabels": ["egg carton", "berries", "pickle jar", "milk carton", "leafy greens", "food package"],
+      "minDetections": 6,
+      "minExpectedHits": 3
+    }
+  ]
+}

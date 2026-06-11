@@ -1,0 +1,13 @@
+{
+  "name": "fridgevision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first FridgeVision web app for fridge photo upload, detection review, and stocking reports.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node scripts/smoke-test.js",
+    "stress": "node scripts/stress-test.js",
+    "stress:dry-run": "node scripts/stress-test.js --dry-run"
+  }
+}
