@@ -1,93 +1,66 @@
 # FridgeVision
 
-FridgeVision is a mobile-first browser app for the fridge inventory workflow in the project outline. It supports camera capture or gallery upload, image quality warnings, candidate detection boxes, manual correction, missing-item box drawing, and JSON/CSV stocking report export.
+FridgeVision is a mobile-friendly web app that identifies food and other items from photos of a refrigerator. Users can review and correct the detections before exporting an inventory as JSON or CSV.
 
-## Run locally
+## How it works
+
+Quick Scan uses a single photo. Accurate Scan accepts multiple photos of the shelves, door, and bottom drawer. Photos can be taken directly in the app or uploaded from a device.
+
+The app checks image quality and draws bounding boxes around detected items. Users can add missed items, remove incorrect detections, and edit labels, categories, quantities, visibility, confidence scores, and notes. The final report groups items by category, merges duplicate labels, and flags uncertain detections.
+
+### Object detection
+
+The app uses the following models, depending on which services are available:
+
+- Gemini Vision (`gemini-3.5-flash`) with a prompt specific to refrigerator inventory.
+- Grounding DINO (`IDEA-Research/grounding-dino-base`) through the Hugging Face API.
+- DETR (`Xenova/detr-resnet-50`) through Transformers.js in the browser.
+- Local color and shape detection as a final fallback.
+
+The built-in demo uses manually placed bounding boxes. Uploaded photos use the detection pipeline above.
+
+## Running locally
+
+Requires Node.js. No package installation is needed.
 
 ```bash
+git clone https://github.com/kameronlee/AI-Project.git
+cd AI-Project
 npm run dev
 ```
 
-Then open:
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
-```text
-http://127.0.0.1:4173
+To enable Gemini and Hugging Face detection, set the API credentials before starting the server. In PowerShell:
+
+```powershell
+$env:GEMINI_API_KEY="your_key_here"
+$env:HF_TOKEN="your_token_here"
+npm run dev
 ```
 
-No package install is required.
+Both credentials are optional. `HUGGINGFACE_TOKEN` is also accepted in place of `HF_TOKEN`. To use different models, set `GEMINI_MODEL` or `HF_DETECTION_MODEL`.
 
-## Test locally
+## Testing
 
 ```bash
 npm test
-```
-
-Run the real-photo stress harness:
-
-```bash
-$env:GEMINI_API_KEY="your_key_here"
-$env:HF_TOKEN="hf_your_token_here"
 npm run stress
-```
-
-The stress harness downloads the online fridge photos listed in `scripts/fridge-stress-cases.json`, sends them through `/api/analyze-fridge`, and fails cases with too few boxes, too many vague labels, or poor door/edge coverage. Use a quick metadata-only check with:
-
-```bash
 npm run stress:dry-run
 ```
 
-## What is implemented
+The stress test uses real refrigerator photos listed in [scripts/fridge-stress-cases.json](scripts/fridge-stress-cases.json). It checks detection counts, vague labels, and coverage of door bins and image edges. Set the API credentials above to test hosted models. The dry run checks test-case metadata without running detection.
 
-- Home screen with Start Fridge Scan, Upload Photo, and demo photo actions
-- Quick Scan and Accurate Scan modes
-- Selectable Accurate Scan slots for full fridge, left shelves, right shelves, fridge door, and bottom drawer
-- Camera capture and gallery upload for refrigerator images
-- Multi-photo upload for Accurate Scan
-- Local image preview and quality checks
-- Local `/api/analyze-fridge`, `/api/verify-detections`, and `/api/export-report` endpoints
-- Hugging Face model path for uploaded photos:
-  - Gemini vision analysis (`gemini-3.5-flash`) when `GEMINI_API_KEY` is configured
-  - Server-side Grounding DINO (`IDEA-Research/grounding-dino-base`) when `HF_TOKEN` or `HUGGINGFACE_TOKEN` is configured
-  - Browser-side Transformers.js object detection (`Xenova/detr-resnet-50`) when the hosted server model is unavailable
-  - Local color/shape candidates only as the final fallback
-- Stress-test cases covering full fridges, cluttered shelves, produce-heavy images, and fridge-door condiment shelves
-- Hand-aligned demo bounding boxes plus model-generated candidate boxes for uploaded photos
-- Bounding box overlay with labels and confidence scores
-- Manual missing-item box drawing
-- Editable labels, categories, quantities, visibility, confidence, and notes
-- Delete false detections and mark corrections as user-confirmed
-- Stocking report with category counts, uncertainty notes, merged duplicate labels, JSON export, CSV export, and copy JSON
+## API
 
-The current analysis is a runnable local demo of the intended hybrid pipeline. The built-in demo image uses fixed, hand-aligned detections. User uploads first try Gemini vision analysis with a fridge-specific prompt that scans shelves, drawers, and door bins, plus a hosted Hugging Face Grounding DINO detector through the local Node server. If those hosted paths are unavailable, the app tries a Hugging Face Transformers.js object detector in the browser, then falls back to local color/shape candidates. A production version would add OCR/barcode scanning, stronger duplicate merging, segmentation masks, and LLM verification.
+The local Node.js server exposes three endpoints:
 
-## Gemini configuration
+- `/api/analyze-fridge`
+- `/api/verify-detections`
+- `/api/export-report`
 
-For Gemini-backed uploaded-photo analysis, set a Gemini API key before starting the server:
+## Limitations
 
-```bash
-$env:GEMINI_API_KEY="your_key_here"
-npm run dev
-```
+This is a local prototype. Detection accuracy varies with image quality and clutter, and some items still need manual correction. OCR, barcode scanning, segmentation, improved duplicate merging, and LLM-based verification are possible future additions.
 
-Optional model override:
-
-```bash
-$env:GEMINI_MODEL="gemini-3.5-flash"
-```
-
-## Hugging Face configuration
-
-For the hosted Hugging Face detector, set a Hugging Face token before starting the server:
-
-```bash
-$env:HF_TOKEN="hf_your_token_here"
-npm run dev
-```
-
-Optional model override:
-
-```bash
-$env:HF_DETECTION_MODEL="IDEA-Research/grounding-dino-base"
-```
-
-The app also uses the browser-side `Xenova/detr-resnet-50` model as a no-token fallback. Food-101 classifiers such as `nateraw/food` and `onnx-community/swin-finetuned-food101-ONNX` were evaluated as possible additions, but they are better at plated dishes than grocery-style fridge inventory, so they are not the main detection path.
+Food-101 classifiers were also evaluated, but they were better suited to prepared dishes than individual grocery items.
